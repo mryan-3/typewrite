@@ -1,0 +1,96 @@
+.board {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: transparent;
+    perspective: 800px;
+}
+
+.row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+/* Key Structure */
+.keyWrapper {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.spaceKeyWrapper {
+    width: 300px;
+}
+
+.key {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ddd, #bbb);
+    box-shadow:
+        0 4px 0 #666,
+        /* 3D side */
+        0 6px 5px rgba(0, 0, 0, 0.4);
+    /* Shadow */
+    position: relative;
+    z-index: 2;
+    transition: transform 0.05s, box-shadow 0.05s;
+    cursor: pointer;
+    border: 2px solid #888;
+}
+
+.key.active {
+    transform: translateY(4px);
+    box-shadow:
+        0 0 0 #666,
+        0 2px 2px rgba(0, 0, 0, 0.4);
+    background: linear-gradient(135deg, #ccc, #aaa);
+    /* Slightly darker when pressed */
+}
+
+.spaceKey {
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* Key Face (The top part with the letter) */
+.keyFace {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #f0f0f0, #d0d0d0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Special Elite', monospace;
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #333;
+    border: 4px solid #e0e0e0;
+    /* Chrome rim effect */
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.2);
+}
+
+.spaceKey .keyFace {
+    border-radius: 8px;
+}
+
+/* The metal stem under the key */
+.keyStem {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 40px;
+    background: #555;
+    transform: translate(-50%, 0);
+    z-index: 1;
+    display: none;
+    /* Hidden for now, maybe show for side view */
+}

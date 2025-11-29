@@ -1,0 +1,42 @@
+:root {
+    --color-chassis: #2c2c2c;
+    --color-chassis-dark: #1a1a1a;
+    --color-key-bg: #e0e0e0;
+    --color-key-border: #888;
+    --color-key-text: #333;
+    --color-paper: #f4f1ea;
+    --color-ink: #2b2b2b;
+    --color-accent: #c0392b;
+    /* Red ribbon color */
+
+    --font-typewriter: 'Special Elite', monospace;
+
+    --shadow-elevation-1: 0 2px 4px rgba(0, 0, 0, 0.2);
+    --shadow-elevation-2: 0 4px 8px rgba(0, 0, 0, 0.3);
+    --shadow-depth: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-typewriter);
+    background-color: #111;
+    color: var(--color-ink);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#root {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}

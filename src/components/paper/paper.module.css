@@ -1,0 +1,62 @@
+.container {
+    width: 100%;
+    height: 300px;
+    /* Visible area */
+    overflow-y: auto;
+    /* Allow scrolling */
+    position: relative;
+    z-index: 5;
+    margin-top: -20px;
+    /* Tuck under top housing */
+}
+
+.carriage {
+    display: flex;
+    justify-content: center;
+    transition: transform 0.1s ease-out;
+    /* We will manipulate transform in JS or via a prop for the carriage movement later */
+}
+
+.paper {
+    width: 700px;
+    min-height: 500px;
+    background-color: var(--color-paper);
+    box-shadow: var(--shadow-elevation-1);
+    padding: 40px 50px;
+    font-family: 'Special Elite', monospace;
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--color-ink);
+    white-space: pre-wrap;
+    position: relative;
+    /* Paper texture effect */
+    background-image:
+        linear-gradient(to right, rgba(0, 0, 0, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+    background-size: 20px 20px;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.textContent {
+    position: relative;
+    z-index: 2;
+}
+
+.cursor {
+    animation: blink 1s infinite;
+    color: var(--color-accent);
+    margin-left: -2px;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
