@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import styles from './keyboard.module.css';
 
 const KEYS = [
-    ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '='],
+    ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '=', 'BACKSPACE'],
     ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P', '[', ']'],
     ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', ';', "'"],
     ['Z', 'X', 'C', 'V', 'B', 'N', 'M', ',', '.', '/'],
@@ -43,6 +43,7 @@ export const Keyboard: React.FC<KeyboardProps> = ({ onKeyPress }) => {
 
         // Simulate key press for logic
         if (char === 'SPACE') onKeyPress(' ');
+        else if (char === 'BACKSPACE') onKeyPress('Backspace');
         else onKeyPress(char);
 
         // Visual feedback for click
@@ -57,7 +58,11 @@ export const Keyboard: React.FC<KeyboardProps> = ({ onKeyPress }) => {
                     {row.map((char) => (
                         <div
                             key={char}
-                            className={`${styles.keyWrapper} ${char === 'SPACE' ? styles.spaceKeyWrapper : ''}`}
+                            className={`
+                                ${styles.keyWrapper}
+                                ${char === 'SPACE' ? styles.spaceKeyWrapper : ''}
+                                ${char === 'BACKSPACE' ? styles.backspaceKeyWrapper : ''}
+                            `}
                             onClick={() => handleKeyClick(char)}
                         >
                             <div
@@ -65,10 +70,13 @@ export const Keyboard: React.FC<KeyboardProps> = ({ onKeyPress }) => {
                   ${styles.key} 
                   ${activeKey === char ? styles.active : ''}
                   ${char === 'SPACE' ? styles.spaceKey : ''}
+                  ${char === 'BACKSPACE' ? styles.backspaceKey : ''}
                 `}
                             >
                                 <div className={styles.keyFace}>
-                                    <span>{char === 'SPACE' ? '' : char}</span>
+                                    <span>
+                                        {char === 'SPACE' ? '' : char === 'BACKSPACE' ? '←' : char}
+                                    </span>
                                 </div>
                             </div>
                             <div className={styles.keyStem}></div>
